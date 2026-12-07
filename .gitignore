@@ -1,0 +1,9 @@
+# Build outputs
+bin/
+obj/
+
+# Visual Studio cache and user files
+.vs/
+*.suo
+*.userosscache
+*.sln.docstates

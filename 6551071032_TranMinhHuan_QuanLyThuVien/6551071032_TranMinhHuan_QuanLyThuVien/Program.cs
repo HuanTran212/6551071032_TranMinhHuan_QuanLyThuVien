@@ -1,3 +1,6 @@
+using System.Windows.Forms;
+using _6551071032_TranMinhHuan_QuanLyThuVien.Forms;
+
 namespace _6551071032_TranMinhHuan_QuanLyThuVien
 {
     internal static class Program
@@ -8,10 +11,8 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+            Application.Run(new MainForm());
         }
     }
 }
