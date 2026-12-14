@@ -1,21 +1,30 @@
-# Ứng dụng Quản Lý Thư Viện (LibraryManager)
+# Hệ Thống Quản Lý Thư Viện (QuanLyThuVien)
 
-## Thông tin sinh viên
-- **Họ và tên:** [Trần Minh Huấn]
-- **MSSV:** [6551071032]
-- **Ngôn ngữ & Framework:** C# - WinForms (.NET 10)
+## 1. Thông tin sinh viên
+- **Họ và tên:** Trần Minh Huân
+- **MSSV:** 6551071032
+- **Công nghệ:** C# – WinForms (.NET 10)
 - **Lưu trữ dữ liệu:** File JSON (`System.Text.Json`)
 
-## Mô tả ngắn gọn
-Ứng dụng desktop hỗ trợ thủ thư quản lý danh mục đầu sách, theo dõi số lượng tồn kho và xử lý quy trình mượn – trả sách nhanh chóng.
+## 2. Mô tả ngắn gọn
+Ứng dụng desktop hỗ trợ quản lý danh mục đầu sách, theo dõi số lượng tồn kho và xử lý quy trình mượn – trả sách. Dữ liệu được lưu cục bộ bằng file JSON giúp ứng dụng chạy độc lập, không cần cài đặt hệ quản trị cơ sở dữ liệu.
 
-## Các chức năng dự kiến
-1. Quản lý sách (Thêm, Sửa, Xóa thông tin đầu sách).
-2. Tìm kiếm và lọc sách theo tên, tác giả, thể loại.
-3. Quản lý phiếu mượn – trả sách (tự động cập nhật số lượng tồn và cảnh báo quá hạn).
-4. Thống kê tổng quan số lượng sách và tình trạng mượn.
+## 3. Các chức năng chính
+1. **Quản lý đầu sách:** Thêm mới (tự động sinh mã sách), chỉnh sửa thông tin, xóa sách (có kiểm tra ràng buộc khi sách đang được mượn).
+2. **Tìm kiếm & lọc nhanh:** Tìm theo mã sách, tên sách, tác giả; lọc theo thể loại và trạng thái còn/hết sách.
+3. **Quản lý mượn – trả sách:** Lập phiếu mượn mới (tự động trừ số lượng còn lại), xác nhận trả sách (tự động cộng lại số lượng), lọc phiếu chưa trả và cảnh báo phiếu quá hạn.
+4. **Thống kê tổng quan:** Hiển thị trực quan tổng đầu sách, tổng số bản, sách đang mượn và số phiếu quá hạn ngay trên màn hình chính.
 
-## Các màn hình chính
-- `MainForm`: Hiển thị danh sách sách, thanh tìm kiếm/lọc và thống kê nhanh.
-- `BookDetailForm`: Biểu mẫu thêm mới và cập nhật thông tin sách.
-- `BorrowForm`: Quản lý lập phiếu mượn và xác nhận trả sách.
+## 4. Cấu trúc thư mục
+```text
+6551071032_TranMinhHuan_QuanLyThuVien/
+├── Forms/
+│   ├── MainForm.cs             # Màn hình chính, thống kê & quản lý sách
+│   ├── BookDetailForm.cs       # Biểu mẫu thêm / chỉnh sửa thông tin sách
+│   └── BorrowForm.cs           # Màn hình lập phiếu mượn & xác nhận trả sách
+├── Models/
+│   ├── Book.cs                 # Đối tượng sách
+│   └── BorrowRecord.cs         # Đối tượng phiếu mượn - trả
+├── Services/
+│   └── JsonStorageService.cs   # Đọc và ghi dữ liệu ra file JSON
+└── Program.cs
