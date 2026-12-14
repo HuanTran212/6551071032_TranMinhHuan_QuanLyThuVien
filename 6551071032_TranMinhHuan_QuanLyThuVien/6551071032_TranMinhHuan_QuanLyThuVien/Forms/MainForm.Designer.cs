@@ -26,37 +26,37 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
 
         private void InitializeComponent()
         {
-            DataGridViewCellStyle headerStyle = new DataGridViewCellStyle();
-            DataGridViewCellStyle alternatingStyle = new DataGridViewCellStyle();
-            DataGridViewCellStyle centerStyle = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             pnlTitleBar = new Panel();
-            lblAppTitle = new Label();
             lblAppSubtitle = new Label();
+            lblAppTitle = new Label();
             pnlStats = new Panel();
             tlpStats = new TableLayoutPanel();
             pnlCardTotal = new Panel();
-            pnlAccentTotal = new Panel();
-            lblTitleTotal = new Label();
-            lblTotalBooks = new Label();
             lblTotalSub = new Label();
+            lblTotalBooks = new Label();
+            lblTitleTotal = new Label();
+            pnlAccentTotal = new Panel();
             pnlCardBorrowing = new Panel();
-            pnlAccentBorrowing = new Panel();
-            lblTitleBorrowing = new Label();
-            lblBorrowingCount = new Label();
             lblBorrowingSub = new Label();
+            lblBorrowingCount = new Label();
+            lblTitleBorrowing = new Label();
+            pnlAccentBorrowing = new Panel();
             pnlCardOverdue = new Panel();
-            pnlAccentOverdue = new Panel();
-            lblTitleOverdue = new Label();
-            lblOverdueCount = new Label();
             lblOverdueSub = new Label();
+            lblOverdueCount = new Label();
+            lblTitleOverdue = new Label();
+            pnlAccentOverdue = new Panel();
             pnlToolbar = new Panel();
-            txtSearch = new TextBox();
-            cboCategory = new ComboBox();
-            cboStatus = new ComboBox();
-            btnAdd = new Button();
-            btnEdit = new Button();
-            btnDelete = new Button();
             btnBorrowManage = new Button();
+            btnDelete = new Button();
+            btnEdit = new Button();
+            btnAdd = new Button();
+            cboStatus = new ComboBox();
+            cboCategory = new ComboBox();
+            txtSearch = new TextBox();
             pnlGridContainer = new Panel();
             dgvBooks = new DataGridView();
             colId = new DataGridViewTextBoxColumn();
@@ -84,41 +84,43 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             pnlTitleBar.Controls.Add(lblAppTitle);
             pnlTitleBar.Dock = DockStyle.Top;
             pnlTitleBar.Location = new Point(0, 0);
+            pnlTitleBar.Margin = new Padding(3, 4, 3, 4);
             pnlTitleBar.Name = "pnlTitleBar";
-            pnlTitleBar.Size = new Size(1100, 62);
+            pnlTitleBar.Size = new Size(1257, 83);
             pnlTitleBar.TabIndex = 0;
+            // 
+            // lblAppSubtitle
+            // 
+            lblAppSubtitle.AutoSize = true;
+            lblAppSubtitle.Font = new Font("Segoe UI", 9F);
+            lblAppSubtitle.ForeColor = Color.FromArgb(191, 219, 254);
+            lblAppSubtitle.Location = new Point(25, 49);
+            lblAppSubtitle.Name = "lblAppSubtitle";
+            lblAppSubtitle.Size = new Size(450, 20);
+            lblAppSubtitle.TabIndex = 1;
+            lblAppSubtitle.Text = "Quản lý danh mục sách, tìm kiếm lọc nhanh và theo dõi mượn – trả";
             // 
             // lblAppTitle
             // 
             lblAppTitle.AutoSize = true;
             lblAppTitle.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
             lblAppTitle.ForeColor = Color.White;
-            lblAppTitle.Location = new Point(20, 10);
+            lblAppTitle.Location = new Point(23, 13);
             lblAppTitle.Name = "lblAppTitle";
-            lblAppTitle.Size = new Size(305, 26);
+            lblAppTitle.Size = new Size(387, 35);
             lblAppTitle.TabIndex = 0;
             lblAppTitle.Text = "HỆ THỐNG QUẢN LÝ THƯ VIỆN";
-            // 
-            // lblAppSubtitle
-            // 
-            lblAppSubtitle.AutoSize = true;
-            lblAppSubtitle.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
-            lblAppSubtitle.ForeColor = Color.FromArgb(191, 219, 254);
-            lblAppSubtitle.Location = new Point(22, 37);
-            lblAppSubtitle.Name = "lblAppSubtitle";
-            lblAppSubtitle.Size = new Size(345, 15);
-            lblAppSubtitle.TabIndex = 1;
-            lblAppSubtitle.Text = "Quản lý danh mục sách, tìm kiếm lọc nhanh và theo dõi mượn – trả";
             // 
             // pnlStats
             // 
             pnlStats.BackColor = Color.FromArgb(241, 245, 249);
             pnlStats.Controls.Add(tlpStats);
             pnlStats.Dock = DockStyle.Top;
-            pnlStats.Location = new Point(0, 62);
+            pnlStats.Location = new Point(0, 83);
+            pnlStats.Margin = new Padding(3, 4, 3, 4);
             pnlStats.Name = "pnlStats";
-            pnlStats.Padding = new Padding(16, 14, 16, 6);
-            pnlStats.Size = new Size(1100, 114);
+            pnlStats.Padding = new Padding(18, 19, 18, 8);
+            pnlStats.Size = new Size(1257, 152);
             pnlStats.TabIndex = 1;
             // 
             // tlpStats
@@ -131,11 +133,12 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             tlpStats.Controls.Add(pnlCardBorrowing, 1, 0);
             tlpStats.Controls.Add(pnlCardOverdue, 2, 0);
             tlpStats.Dock = DockStyle.Fill;
-            tlpStats.Location = new Point(16, 14);
+            tlpStats.Location = new Point(18, 19);
+            tlpStats.Margin = new Padding(3, 4, 3, 4);
             tlpStats.Name = "tlpStats";
             tlpStats.RowCount = 1;
             tlpStats.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpStats.Size = new Size(1068, 94);
+            tlpStats.Size = new Size(1221, 125);
             tlpStats.TabIndex = 0;
             // 
             // pnlCardTotal
@@ -147,52 +150,53 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             pnlCardTotal.Controls.Add(pnlAccentTotal);
             pnlCardTotal.Dock = DockStyle.Fill;
             pnlCardTotal.Location = new Point(0, 0);
-            pnlCardTotal.Margin = new Padding(0, 0, 10, 0);
+            pnlCardTotal.Margin = new Padding(0, 0, 11, 0);
             pnlCardTotal.Name = "pnlCardTotal";
-            pnlCardTotal.Size = new Size(345, 94);
+            pnlCardTotal.Size = new Size(395, 125);
             pnlCardTotal.TabIndex = 0;
             // 
-            // pnlAccentTotal
+            // lblTotalSub
             // 
-            pnlAccentTotal.BackColor = Color.FromArgb(37, 99, 235);
-            pnlAccentTotal.Dock = DockStyle.Left;
-            pnlAccentTotal.Location = new Point(0, 0);
-            pnlAccentTotal.Name = "pnlAccentTotal";
-            pnlAccentTotal.Size = new Size(6, 94);
-            pnlAccentTotal.TabIndex = 0;
-            // 
-            // lblTitleTotal
-            // 
-            lblTitleTotal.AutoSize = true;
-            lblTitleTotal.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            lblTitleTotal.ForeColor = Color.FromArgb(100, 116, 139);
-            lblTitleTotal.Location = new Point(20, 12);
-            lblTitleTotal.Name = "lblTitleTotal";
-            lblTitleTotal.Size = new Size(109, 15);
-            lblTitleTotal.TabIndex = 1;
-            lblTitleTotal.Text = "TỔNG ĐẦU SÁCH";
+            lblTotalSub.AutoSize = true;
+            lblTotalSub.Font = new Font("Segoe UI", 8.5F);
+            lblTotalSub.ForeColor = Color.FromArgb(100, 116, 139);
+            lblTotalSub.Location = new Point(23, 91);
+            lblTotalSub.Name = "lblTotalSub";
+            lblTotalSub.Size = new Size(168, 20);
+            lblTotalSub.TabIndex = 3;
+            lblTotalSub.Text = "Tổng bản: 0  |  Còn lại: 0";
             // 
             // lblTotalBooks
             // 
             lblTotalBooks.AutoSize = true;
             lblTotalBooks.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
             lblTotalBooks.ForeColor = Color.FromArgb(30, 58, 138);
-            lblTotalBooks.Location = new Point(18, 30);
+            lblTotalBooks.Location = new Point(21, 40);
             lblTotalBooks.Name = "lblTotalBooks";
-            lblTotalBooks.Size = new Size(134, 37);
+            lblTotalBooks.Size = new Size(188, 46);
             lblTotalBooks.TabIndex = 2;
             lblTotalBooks.Text = "0 đầu sách";
             // 
-            // lblTotalSub
+            // lblTitleTotal
             // 
-            lblTotalSub.AutoSize = true;
-            lblTotalSub.Font = new Font("Segoe UI", 8.5F, FontStyle.Regular);
-            lblTotalSub.ForeColor = Color.FromArgb(100, 116, 139);
-            lblTotalSub.Location = new Point(20, 68);
-            lblTotalSub.Name = "lblTotalSub";
-            lblTotalSub.Size = new Size(146, 15);
-            lblTotalSub.TabIndex = 3;
-            lblTotalSub.Text = "Tổng bản: 0  |  Còn lại: 0";
+            lblTitleTotal.AutoSize = true;
+            lblTitleTotal.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblTitleTotal.ForeColor = Color.FromArgb(100, 116, 139);
+            lblTitleTotal.Location = new Point(23, 16);
+            lblTitleTotal.Name = "lblTitleTotal";
+            lblTitleTotal.Size = new Size(132, 20);
+            lblTitleTotal.TabIndex = 1;
+            lblTitleTotal.Text = "TỔNG ĐẦU SÁCH";
+            // 
+            // pnlAccentTotal
+            // 
+            pnlAccentTotal.BackColor = Color.FromArgb(37, 99, 235);
+            pnlAccentTotal.Dock = DockStyle.Left;
+            pnlAccentTotal.Location = new Point(0, 0);
+            pnlAccentTotal.Margin = new Padding(3, 4, 3, 4);
+            pnlAccentTotal.Name = "pnlAccentTotal";
+            pnlAccentTotal.Size = new Size(7, 125);
+            pnlAccentTotal.TabIndex = 0;
             // 
             // pnlCardBorrowing
             // 
@@ -202,53 +206,54 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             pnlCardBorrowing.Controls.Add(lblTitleBorrowing);
             pnlCardBorrowing.Controls.Add(pnlAccentBorrowing);
             pnlCardBorrowing.Dock = DockStyle.Fill;
-            pnlCardBorrowing.Location = new Point(361, 0);
-            pnlCardBorrowing.Margin = new Padding(5, 0, 5, 0);
+            pnlCardBorrowing.Location = new Point(412, 0);
+            pnlCardBorrowing.Margin = new Padding(6, 0, 6, 0);
             pnlCardBorrowing.Name = "pnlCardBorrowing";
-            pnlCardBorrowing.Size = new Size(346, 94);
+            pnlCardBorrowing.Size = new Size(395, 125);
             pnlCardBorrowing.TabIndex = 1;
             // 
-            // pnlAccentBorrowing
+            // lblBorrowingSub
             // 
-            pnlAccentBorrowing.BackColor = Color.FromArgb(217, 119, 6);
-            pnlAccentBorrowing.Dock = DockStyle.Left;
-            pnlAccentBorrowing.Location = new Point(0, 0);
-            pnlAccentBorrowing.Name = "pnlAccentBorrowing";
-            pnlAccentBorrowing.Size = new Size(6, 94);
-            pnlAccentBorrowing.TabIndex = 0;
-            // 
-            // lblTitleBorrowing
-            // 
-            lblTitleBorrowing.AutoSize = true;
-            lblTitleBorrowing.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            lblTitleBorrowing.ForeColor = Color.FromArgb(100, 116, 139);
-            lblTitleBorrowing.Location = new Point(20, 12);
-            lblTitleBorrowing.Name = "lblTitleBorrowing";
-            lblTitleBorrowing.Size = new Size(121, 15);
-            lblTitleBorrowing.TabIndex = 1;
-            lblTitleBorrowing.Text = "SÁCH ĐANG MƯỢN";
+            lblBorrowingSub.AutoSize = true;
+            lblBorrowingSub.Font = new Font("Segoe UI", 8.5F);
+            lblBorrowingSub.ForeColor = Color.FromArgb(100, 116, 139);
+            lblBorrowingSub.Location = new Point(23, 91);
+            lblBorrowingSub.Name = "lblBorrowingSub";
+            lblBorrowingSub.Size = new Size(201, 20);
+            lblBorrowingSub.TabIndex = 3;
+            lblBorrowingSub.Text = "Số phiếu mượn chưa trả sách";
             // 
             // lblBorrowingCount
             // 
             lblBorrowingCount.AutoSize = true;
             lblBorrowingCount.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
             lblBorrowingCount.ForeColor = Color.FromArgb(180, 83, 9);
-            lblBorrowingCount.Location = new Point(18, 30);
+            lblBorrowingCount.Location = new Point(21, 40);
             lblBorrowingCount.Name = "lblBorrowingCount";
-            lblBorrowingCount.Size = new Size(92, 37);
+            lblBorrowingCount.Size = new Size(128, 46);
             lblBorrowingCount.TabIndex = 2;
             lblBorrowingCount.Text = "0 cuốn";
             // 
-            // lblBorrowingSub
+            // lblTitleBorrowing
             // 
-            lblBorrowingSub.AutoSize = true;
-            lblBorrowingSub.Font = new Font("Segoe UI", 8.5F, FontStyle.Regular);
-            lblBorrowingSub.ForeColor = Color.FromArgb(100, 116, 139);
-            lblBorrowingSub.Location = new Point(20, 68);
-            lblBorrowingSub.Name = "lblBorrowingSub";
-            lblBorrowingSub.Size = new Size(165, 15);
-            lblBorrowingSub.TabIndex = 3;
-            lblBorrowingSub.Text = "Số phiếu mượn chưa trả sách";
+            lblTitleBorrowing.AutoSize = true;
+            lblTitleBorrowing.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblTitleBorrowing.ForeColor = Color.FromArgb(100, 116, 139);
+            lblTitleBorrowing.Location = new Point(23, 16);
+            lblTitleBorrowing.Name = "lblTitleBorrowing";
+            lblTitleBorrowing.Size = new Size(151, 20);
+            lblTitleBorrowing.TabIndex = 1;
+            lblTitleBorrowing.Text = "SÁCH ĐANG MƯỢN";
+            // 
+            // pnlAccentBorrowing
+            // 
+            pnlAccentBorrowing.BackColor = Color.FromArgb(217, 119, 6);
+            pnlAccentBorrowing.Dock = DockStyle.Left;
+            pnlAccentBorrowing.Location = new Point(0, 0);
+            pnlAccentBorrowing.Margin = new Padding(3, 4, 3, 4);
+            pnlAccentBorrowing.Name = "pnlAccentBorrowing";
+            pnlAccentBorrowing.Size = new Size(7, 125);
+            pnlAccentBorrowing.TabIndex = 0;
             // 
             // pnlCardOverdue
             // 
@@ -258,53 +263,54 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             pnlCardOverdue.Controls.Add(lblTitleOverdue);
             pnlCardOverdue.Controls.Add(pnlAccentOverdue);
             pnlCardOverdue.Dock = DockStyle.Fill;
-            pnlCardOverdue.Location = new Point(722, 0);
-            pnlCardOverdue.Margin = new Padding(10, 0, 0, 0);
+            pnlCardOverdue.Location = new Point(824, 0);
+            pnlCardOverdue.Margin = new Padding(11, 0, 0, 0);
             pnlCardOverdue.Name = "pnlCardOverdue";
-            pnlCardOverdue.Size = new Size(346, 94);
+            pnlCardOverdue.Size = new Size(397, 125);
             pnlCardOverdue.TabIndex = 2;
             // 
-            // pnlAccentOverdue
+            // lblOverdueSub
             // 
-            pnlAccentOverdue.BackColor = Color.FromArgb(220, 38, 38);
-            pnlAccentOverdue.Dock = DockStyle.Left;
-            pnlAccentOverdue.Location = new Point(0, 0);
-            pnlAccentOverdue.Name = "pnlAccentOverdue";
-            pnlAccentOverdue.Size = new Size(6, 94);
-            pnlAccentOverdue.TabIndex = 0;
-            // 
-            // lblTitleOverdue
-            // 
-            lblTitleOverdue.AutoSize = true;
-            lblTitleOverdue.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            lblTitleOverdue.ForeColor = Color.FromArgb(100, 116, 139);
-            lblTitleOverdue.Location = new Point(20, 12);
-            lblTitleOverdue.Name = "lblTitleOverdue";
-            lblTitleOverdue.Size = new Size(106, 15);
-            lblTitleOverdue.TabIndex = 1;
-            lblTitleOverdue.Text = "PHIẾU QUÁ HẠN";
+            lblOverdueSub.AutoSize = true;
+            lblOverdueSub.Font = new Font("Segoe UI", 8.5F);
+            lblOverdueSub.ForeColor = Color.FromArgb(100, 116, 139);
+            lblOverdueSub.Location = new Point(23, 91);
+            lblOverdueSub.Name = "lblOverdueSub";
+            lblOverdueSub.Size = new Size(181, 20);
+            lblOverdueSub.TabIndex = 3;
+            lblOverdueSub.Text = "Phiếu đã quá ngày hẹn trả";
             // 
             // lblOverdueCount
             // 
             lblOverdueCount.AutoSize = true;
             lblOverdueCount.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
             lblOverdueCount.ForeColor = Color.FromArgb(185, 28, 28);
-            lblOverdueCount.Location = new Point(18, 30);
+            lblOverdueCount.Location = new Point(21, 40);
             lblOverdueCount.Name = "lblOverdueCount";
-            lblOverdueCount.Size = new Size(97, 37);
+            lblOverdueCount.Size = new Size(139, 46);
             lblOverdueCount.TabIndex = 2;
             lblOverdueCount.Text = "0 phiếu";
             // 
-            // lblOverdueSub
+            // lblTitleOverdue
             // 
-            lblOverdueSub.AutoSize = true;
-            lblOverdueSub.Font = new Font("Segoe UI", 8.5F, FontStyle.Regular);
-            lblOverdueSub.ForeColor = Color.FromArgb(100, 116, 139);
-            lblOverdueSub.Location = new Point(20, 68);
-            lblOverdueSub.Name = "lblOverdueSub";
-            lblOverdueSub.Size = new Size(156, 15);
-            lblOverdueSub.TabIndex = 3;
-            lblOverdueSub.Text = "Phiếu đã quá ngày hẹn trả";
+            lblTitleOverdue.AutoSize = true;
+            lblTitleOverdue.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblTitleOverdue.ForeColor = Color.FromArgb(100, 116, 139);
+            lblTitleOverdue.Location = new Point(23, 16);
+            lblTitleOverdue.Name = "lblTitleOverdue";
+            lblTitleOverdue.Size = new Size(128, 20);
+            lblTitleOverdue.TabIndex = 1;
+            lblTitleOverdue.Text = "PHIẾU QUÁ HẠN";
+            // 
+            // pnlAccentOverdue
+            // 
+            pnlAccentOverdue.BackColor = Color.FromArgb(220, 38, 38);
+            pnlAccentOverdue.Dock = DockStyle.Left;
+            pnlAccentOverdue.Location = new Point(0, 0);
+            pnlAccentOverdue.Margin = new Padding(3, 4, 3, 4);
+            pnlAccentOverdue.Name = "pnlAccentOverdue";
+            pnlAccentOverdue.Size = new Size(7, 125);
+            pnlAccentOverdue.TabIndex = 0;
             // 
             // pnlToolbar
             // 
@@ -317,99 +323,11 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             pnlToolbar.Controls.Add(cboCategory);
             pnlToolbar.Controls.Add(txtSearch);
             pnlToolbar.Dock = DockStyle.Top;
-            pnlToolbar.Location = new Point(0, 176);
+            pnlToolbar.Location = new Point(0, 235);
+            pnlToolbar.Margin = new Padding(3, 4, 3, 4);
             pnlToolbar.Name = "pnlToolbar";
-            pnlToolbar.Size = new Size(1100, 56);
+            pnlToolbar.Size = new Size(1257, 75);
             pnlToolbar.TabIndex = 2;
-            // 
-            // txtSearch
-            // 
-            txtSearch.Font = new Font("Segoe UI", 9.5F);
-            txtSearch.Location = new Point(16, 15);
-            txtSearch.Name = "txtSearch";
-            txtSearch.PlaceholderText = "Tìm theo mã, tên sách, tác giả...";
-            txtSearch.Size = new Size(210, 25);
-            txtSearch.TabIndex = 0;
-            txtSearch.TextChanged += FilterChanged;
-            // 
-            // cboCategory
-            // 
-            cboCategory.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboCategory.Font = new Font("Segoe UI", 9.5F);
-            cboCategory.FormattingEnabled = true;
-            cboCategory.Location = new Point(234, 15);
-            cboCategory.Name = "cboCategory";
-            cboCategory.Size = new Size(155, 25);
-            cboCategory.TabIndex = 1;
-            cboCategory.SelectedIndexChanged += FilterChanged;
-            // 
-            // cboStatus
-            // 
-            cboStatus.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboStatus.Font = new Font("Segoe UI", 9.5F);
-            cboStatus.FormattingEnabled = true;
-            cboStatus.Items.AddRange(new object[]
-            {
-                "Tất cả trạng thái",
-                "Còn sách",
-                "Hết sách"
-            });
-            cboStatus.Location = new Point(397, 15);
-            cboStatus.Name = "cboStatus";
-            cboStatus.Size = new Size(125, 25);
-            cboStatus.TabIndex = 2;
-            cboStatus.SelectedIndexChanged += FilterChanged;
-            // 
-            // btnAdd
-            // 
-            btnAdd.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnAdd.BackColor = Color.FromArgb(37, 99, 235);
-            btnAdd.Cursor = Cursors.Hand;
-            btnAdd.FlatAppearance.BorderSize = 0;
-            btnAdd.FlatStyle = FlatStyle.Flat;
-            btnAdd.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnAdd.ForeColor = Color.White;
-            btnAdd.Location = new Point(666, 10);
-            btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(105, 36);
-            btnAdd.TabIndex = 3;
-            btnAdd.Text = "+ Thêm sách";
-            btnAdd.UseVisualStyleBackColor = false;
-            btnAdd.Click += btnAdd_Click;
-            // 
-            // btnEdit
-            // 
-            btnEdit.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnEdit.BackColor = Color.FromArgb(2, 132, 199);
-            btnEdit.Cursor = Cursors.Hand;
-            btnEdit.FlatAppearance.BorderSize = 0;
-            btnEdit.FlatStyle = FlatStyle.Flat;
-            btnEdit.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnEdit.ForeColor = Color.White;
-            btnEdit.Location = new Point(779, 10);
-            btnEdit.Name = "btnEdit";
-            btnEdit.Size = new Size(72, 36);
-            btnEdit.TabIndex = 4;
-            btnEdit.Text = "Sửa";
-            btnEdit.UseVisualStyleBackColor = false;
-            btnEdit.Click += btnEdit_Click;
-            // 
-            // btnDelete
-            // 
-            btnDelete.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnDelete.BackColor = Color.FromArgb(220, 38, 38);
-            btnDelete.Cursor = Cursors.Hand;
-            btnDelete.FlatAppearance.BorderSize = 0;
-            btnDelete.FlatStyle = FlatStyle.Flat;
-            btnDelete.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnDelete.ForeColor = Color.White;
-            btnDelete.Location = new Point(859, 10);
-            btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(72, 36);
-            btnDelete.TabIndex = 5;
-            btnDelete.Text = "Xóa";
-            btnDelete.UseVisualStyleBackColor = false;
-            btnDelete.Click += btnDelete_Click;
             // 
             // btnBorrowManage
             // 
@@ -420,23 +338,115 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             btnBorrowManage.FlatStyle = FlatStyle.Flat;
             btnBorrowManage.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnBorrowManage.ForeColor = Color.White;
-            btnBorrowManage.Location = new Point(939, 10);
+            btnBorrowManage.Location = new Point(1073, 13);
+            btnBorrowManage.Margin = new Padding(3, 4, 3, 4);
             btnBorrowManage.Name = "btnBorrowManage";
-            btnBorrowManage.Size = new Size(145, 36);
+            btnBorrowManage.Size = new Size(166, 48);
             btnBorrowManage.TabIndex = 6;
             btnBorrowManage.Text = "Quản lý Mượn – Trả";
             btnBorrowManage.UseVisualStyleBackColor = false;
             btnBorrowManage.Click += btnBorrowManage_Click;
+            // 
+            // btnDelete
+            // 
+            btnDelete.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnDelete.BackColor = Color.FromArgb(220, 38, 38);
+            btnDelete.Cursor = Cursors.Hand;
+            btnDelete.FlatAppearance.BorderSize = 0;
+            btnDelete.FlatStyle = FlatStyle.Flat;
+            btnDelete.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnDelete.ForeColor = Color.White;
+            btnDelete.Location = new Point(982, 13);
+            btnDelete.Margin = new Padding(3, 4, 3, 4);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(82, 48);
+            btnDelete.TabIndex = 5;
+            btnDelete.Text = "Xóa";
+            btnDelete.UseVisualStyleBackColor = false;
+            btnDelete.Click += btnDelete_Click;
+            // 
+            // btnEdit
+            // 
+            btnEdit.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnEdit.BackColor = Color.FromArgb(2, 132, 199);
+            btnEdit.Cursor = Cursors.Hand;
+            btnEdit.FlatAppearance.BorderSize = 0;
+            btnEdit.FlatStyle = FlatStyle.Flat;
+            btnEdit.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnEdit.ForeColor = Color.White;
+            btnEdit.Location = new Point(890, 13);
+            btnEdit.Margin = new Padding(3, 4, 3, 4);
+            btnEdit.Name = "btnEdit";
+            btnEdit.Size = new Size(82, 48);
+            btnEdit.TabIndex = 4;
+            btnEdit.Text = "Sửa";
+            btnEdit.UseVisualStyleBackColor = false;
+            btnEdit.Click += btnEdit_Click;
+            // 
+            // btnAdd
+            // 
+            btnAdd.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnAdd.BackColor = Color.FromArgb(37, 99, 235);
+            btnAdd.Cursor = Cursors.Hand;
+            btnAdd.FlatAppearance.BorderSize = 0;
+            btnAdd.FlatStyle = FlatStyle.Flat;
+            btnAdd.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnAdd.ForeColor = Color.White;
+            btnAdd.Location = new Point(761, 13);
+            btnAdd.Margin = new Padding(3, 4, 3, 4);
+            btnAdd.Name = "btnAdd";
+            btnAdd.Size = new Size(120, 48);
+            btnAdd.TabIndex = 3;
+            btnAdd.Text = "+ Thêm sách";
+            btnAdd.UseVisualStyleBackColor = false;
+            btnAdd.Click += btnAdd_Click;
+            // 
+            // cboStatus
+            // 
+            cboStatus.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboStatus.Font = new Font("Segoe UI", 9.5F);
+            cboStatus.FormattingEnabled = true;
+            cboStatus.Items.AddRange(new object[] { "Tất cả trạng thái", "Còn sách", "Hết sách" });
+            cboStatus.Location = new Point(454, 20);
+            cboStatus.Margin = new Padding(3, 4, 3, 4);
+            cboStatus.Name = "cboStatus";
+            cboStatus.Size = new Size(142, 29);
+            cboStatus.TabIndex = 2;
+            cboStatus.SelectedIndexChanged += FilterChanged;
+            // 
+            // cboCategory
+            // 
+            cboCategory.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboCategory.Font = new Font("Segoe UI", 9.5F);
+            cboCategory.FormattingEnabled = true;
+            cboCategory.Location = new Point(267, 20);
+            cboCategory.Margin = new Padding(3, 4, 3, 4);
+            cboCategory.Name = "cboCategory";
+            cboCategory.Size = new Size(177, 29);
+            cboCategory.TabIndex = 1;
+            cboCategory.SelectedIndexChanged += FilterChanged;
+            // 
+            // txtSearch
+            // 
+            txtSearch.Font = new Font("Segoe UI", 9.5F);
+            txtSearch.Location = new Point(18, 20);
+            txtSearch.Margin = new Padding(3, 4, 3, 4);
+            txtSearch.Name = "txtSearch";
+            txtSearch.PlaceholderText = "Tìm theo mã, tên sách, tác giả...";
+            txtSearch.Size = new Size(239, 29);
+            txtSearch.TabIndex = 0;
+            txtSearch.TextChanged += FilterChanged;
             // 
             // pnlGridContainer
             // 
             pnlGridContainer.BackColor = Color.FromArgb(241, 245, 249);
             pnlGridContainer.Controls.Add(dgvBooks);
             pnlGridContainer.Dock = DockStyle.Fill;
-            pnlGridContainer.Location = new Point(0, 232);
+            pnlGridContainer.Location = new Point(0, 310);
+            pnlGridContainer.Margin = new Padding(3, 4, 3, 4);
             pnlGridContainer.Name = "pnlGridContainer";
-            pnlGridContainer.Padding = new Padding(16, 4, 16, 16);
-            pnlGridContainer.Size = new Size(1100, 428);
+            pnlGridContainer.Padding = new Padding(18, 5, 18, 21);
+            pnlGridContainer.Size = new Size(1257, 570);
             pnlGridContainer.TabIndex = 3;
             // 
             // dgvBooks
@@ -444,43 +454,35 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             dgvBooks.AllowUserToAddRows = false;
             dgvBooks.AllowUserToDeleteRows = false;
             dgvBooks.AllowUserToResizeRows = false;
-            alternatingStyle.BackColor = Color.FromArgb(248, 250, 252);
-            dgvBooks.AlternatingRowsDefaultCellStyle = alternatingStyle;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(248, 250, 252);
+            dgvBooks.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvBooks.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvBooks.BackgroundColor = Color.White;
-            dgvBooks.BorderStyle = BorderStyle.FixedSingle;
-            headerStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            headerStyle.BackColor = Color.FromArgb(30, 41, 59);
-            headerStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            headerStyle.ForeColor = Color.White;
-            headerStyle.SelectionBackColor = Color.FromArgb(30, 41, 59);
-            headerStyle.SelectionForeColor = Color.White;
-            headerStyle.WrapMode = DataGridViewTriState.True;
-            dgvBooks.ColumnHeadersDefaultCellStyle = headerStyle;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(30, 41, 59);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(30, 41, 59);
+            dataGridViewCellStyle2.SelectionForeColor = Color.White;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvBooks.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvBooks.ColumnHeadersHeight = 38;
             dgvBooks.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvBooks.Columns.AddRange(new DataGridViewColumn[]
-            {
-                colId,
-                colTitle,
-                colAuthor,
-                colCategory,
-                colPublishYear,
-                colTotalQuantity,
-                colAvailableQuantity
-            });
+            dgvBooks.Columns.AddRange(new DataGridViewColumn[] { colId, colTitle, colAuthor, colCategory, colPublishYear, colTotalQuantity, colAvailableQuantity });
             dgvBooks.Dock = DockStyle.Fill;
             dgvBooks.EnableHeadersVisualStyles = false;
             dgvBooks.Font = new Font("Segoe UI", 9.5F);
             dgvBooks.GridColor = Color.FromArgb(226, 232, 240);
-            dgvBooks.Location = new Point(16, 4);
+            dgvBooks.Location = new Point(18, 5);
+            dgvBooks.Margin = new Padding(3, 4, 3, 4);
             dgvBooks.MultiSelect = false;
             dgvBooks.Name = "dgvBooks";
             dgvBooks.ReadOnly = true;
             dgvBooks.RowHeadersVisible = false;
+            dgvBooks.RowHeadersWidth = 51;
             dgvBooks.RowTemplate.Height = 34;
             dgvBooks.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvBooks.Size = new Size(1068, 408);
+            dgvBooks.Size = new Size(1221, 544);
             dgvBooks.TabIndex = 0;
             dgvBooks.CellDoubleClick += dgvBooks_CellDoubleClick;
             // 
@@ -488,6 +490,7 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             // 
             colId.FillWeight = 70F;
             colId.HeaderText = "Mã sách";
+            colId.MinimumWidth = 6;
             colId.Name = "colId";
             colId.ReadOnly = true;
             // 
@@ -495,6 +498,7 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             // 
             colTitle.FillWeight = 210F;
             colTitle.HeaderText = "Tên sách";
+            colTitle.MinimumWidth = 6;
             colTitle.Name = "colTitle";
             colTitle.ReadOnly = true;
             // 
@@ -502,6 +506,7 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             // 
             colAuthor.FillWeight = 140F;
             colAuthor.HeaderText = "Tác giả";
+            colAuthor.MinimumWidth = 6;
             colAuthor.Name = "colAuthor";
             colAuthor.ReadOnly = true;
             // 
@@ -509,45 +514,50 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             // 
             colCategory.FillWeight = 130F;
             colCategory.HeaderText = "Thể loại";
+            colCategory.MinimumWidth = 6;
             colCategory.Name = "colCategory";
             colCategory.ReadOnly = true;
             // 
             // colPublishYear
             // 
-            centerStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colPublishYear.DefaultCellStyle = centerStyle;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colPublishYear.DefaultCellStyle = dataGridViewCellStyle3;
             colPublishYear.FillWeight = 70F;
             colPublishYear.HeaderText = "Năm XB";
+            colPublishYear.MinimumWidth = 6;
             colPublishYear.Name = "colPublishYear";
             colPublishYear.ReadOnly = true;
             // 
             // colTotalQuantity
             // 
-            colTotalQuantity.DefaultCellStyle = centerStyle;
+            colTotalQuantity.DefaultCellStyle = dataGridViewCellStyle3;
             colTotalQuantity.FillWeight = 75F;
             colTotalQuantity.HeaderText = "Số lượng";
+            colTotalQuantity.MinimumWidth = 6;
             colTotalQuantity.Name = "colTotalQuantity";
             colTotalQuantity.ReadOnly = true;
             // 
             // colAvailableQuantity
             // 
-            colAvailableQuantity.DefaultCellStyle = centerStyle;
+            colAvailableQuantity.DefaultCellStyle = dataGridViewCellStyle3;
             colAvailableQuantity.FillWeight = 75F;
             colAvailableQuantity.HeaderText = "Còn lại";
+            colAvailableQuantity.MinimumWidth = 6;
             colAvailableQuantity.Name = "colAvailableQuantity";
             colAvailableQuantity.ReadOnly = true;
             // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(241, 245, 249);
-            ClientSize = new Size(1100, 660);
+            ClientSize = new Size(1257, 880);
             Controls.Add(pnlGridContainer);
             Controls.Add(pnlToolbar);
             Controls.Add(pnlStats);
             Controls.Add(pnlTitleBar);
-            MinimumSize = new Size(1000, 560);
+            Margin = new Padding(3, 4, 3, 4);
+            MinimumSize = new Size(1140, 731);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Quản lý Thư viện";
