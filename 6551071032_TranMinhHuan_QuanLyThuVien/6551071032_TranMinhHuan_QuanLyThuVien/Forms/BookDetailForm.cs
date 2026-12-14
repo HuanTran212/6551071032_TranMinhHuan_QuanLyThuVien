@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Windows.Forms;
 using _6551071032_TranMinhHuan_QuanLyThuVien.Models;
 
