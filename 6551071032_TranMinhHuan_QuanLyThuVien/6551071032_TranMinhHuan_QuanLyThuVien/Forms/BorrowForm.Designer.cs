@@ -1,4 +1,4 @@
-using System.Drawing;
+﻿using System.Drawing;
 using System.Windows.Forms;
 
 namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
@@ -51,7 +51,10 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             colDueDate = new DataGridViewTextBoxColumn();
             colReturnDate = new DataGridViewTextBoxColumn();
             colStatus = new DataGridViewTextBoxColumn();
+            colOverdueDays = new DataGridViewTextBoxColumn();
+            colFineAmount = new DataGridViewTextBoxColumn();
             pnlFilterBar = new Panel();
+            btnExportCsv = new Button();
             btnReturnBook = new Button();
             lblSummary = new Label();
             chkOverdueOnly = new CheckBox();
@@ -246,11 +249,11 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             dgvBorrows.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvBorrows.ColumnHeadersHeight = 52;
             dgvBorrows.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvBorrows.Columns.AddRange(new DataGridViewColumn[] { colBorrowId, colBookId, colBookTitle, colBorrowerName, colPhoneNumber, colBorrowDate, colDueDate, colReturnDate, colStatus });
+            dgvBorrows.Columns.AddRange(new DataGridViewColumn[] { colBorrowId, colBookId, colBookTitle, colBorrowerName, colPhoneNumber, colBorrowDate, colDueDate, colReturnDate, colStatus, colOverdueDays, colFineAmount });
             dgvBorrows.Dock = DockStyle.Fill;
             dgvBorrows.EnableHeadersVisualStyles = false;
             dgvBorrows.GridColor = Color.FromArgb(226, 232, 240);
-            dgvBorrows.Location = new Point(14, 94);
+            dgvBorrows.Location = new Point(14, 111);
             dgvBorrows.Margin = new Padding(3, 4, 3, 4);
             dgvBorrows.MultiSelect = false;
             dgvBorrows.Name = "dgvBorrows";
@@ -259,7 +262,7 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             dgvBorrows.RowHeadersWidth = 51;
             dgvBorrows.RowTemplate.Height = 32;
             dgvBorrows.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvBorrows.Size = new Size(1060, 421);
+            dgvBorrows.Size = new Size(1060, 404);
             dgvBorrows.TabIndex = 1;
             // 
             // colBorrowId
@@ -328,14 +331,31 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             // 
             // colStatus
             // 
-            colStatus.FillWeight = 85F;
+            colStatus.FillWeight = 75F;
             colStatus.HeaderText = "Trạng thái";
             colStatus.MinimumWidth = 6;
             colStatus.Name = "colStatus";
             colStatus.ReadOnly = true;
             // 
+            // colOverdueDays
+            // 
+            colOverdueDays.FillWeight = 62F;
+            colOverdueDays.HeaderText = "Số ngày trễ";
+            colOverdueDays.MinimumWidth = 6;
+            colOverdueDays.Name = "colOverdueDays";
+            colOverdueDays.ReadOnly = true;
+            // 
+            // colFineAmount
+            // 
+            colFineAmount.FillWeight = 92F;
+            colFineAmount.HeaderText = "Tiền phạt";
+            colFineAmount.MinimumWidth = 6;
+            colFineAmount.Name = "colFineAmount";
+            colFineAmount.ReadOnly = true;
+            // 
             // pnlFilterBar
             // 
+            pnlFilterBar.Controls.Add(btnExportCsv);
             pnlFilterBar.Controls.Add(btnReturnBook);
             pnlFilterBar.Controls.Add(lblSummary);
             pnlFilterBar.Controls.Add(chkOverdueOnly);
@@ -344,7 +364,25 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             pnlFilterBar.Location = new Point(14, 33);
             pnlFilterBar.Margin = new Padding(3, 4, 3, 4);
             pnlFilterBar.Name = "pnlFilterBar";
-            pnlFilterBar.Size = new Size(1060, 61);
+            pnlFilterBar.Size = new Size(1060, 78);
+            // 
+            // btnExportCsv
+            // 
+            btnExportCsv.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnExportCsv.BackColor = Color.FromArgb(71, 85, 105);
+            btnExportCsv.Cursor = Cursors.Hand;
+            btnExportCsv.FlatAppearance.BorderSize = 0;
+            btnExportCsv.FlatStyle = FlatStyle.Flat;
+            btnExportCsv.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnExportCsv.ForeColor = Color.White;
+            btnExportCsv.Location = new Point(705, 15);
+            btnExportCsv.Margin = new Padding(3, 4, 3, 4);
+            btnExportCsv.Name = "btnExportCsv";
+            btnExportCsv.Size = new Size(130, 48);
+            btnExportCsv.TabIndex = 4;
+            btnExportCsv.Text = "Xuất CSV";
+            btnExportCsv.UseVisualStyleBackColor = false;
+            btnExportCsv.Click += btnExportCsv_Click;
             pnlFilterBar.TabIndex = 0;
             // 
             // btnReturnBook
@@ -356,7 +394,7 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             btnReturnBook.FlatStyle = FlatStyle.Flat;
             btnReturnBook.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnReturnBook.ForeColor = Color.White;
-            btnReturnBook.Location = new Point(845, 5);
+            btnReturnBook.Location = new Point(845, 15);
             btnReturnBook.Margin = new Padding(3, 4, 3, 4);
             btnReturnBook.Name = "btnReturnBook";
             btnReturnBook.Size = new Size(210, 48);
@@ -370,7 +408,7 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             lblSummary.AutoSize = true;
             lblSummary.Font = new Font("Segoe UI", 9F, FontStyle.Italic);
             lblSummary.ForeColor = Color.FromArgb(100, 116, 139);
-            lblSummary.Location = new Point(429, 19);
+            lblSummary.Location = new Point(5, 44);
             lblSummary.Name = "lblSummary";
             lblSummary.Size = new Size(150, 20);
             lblSummary.TabIndex = 2;
@@ -381,7 +419,7 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             chkOverdueOnly.AutoSize = true;
             chkOverdueOnly.Font = new Font("Segoe UI", 9.5F);
             chkOverdueOnly.ForeColor = Color.FromArgb(185, 28, 28);
-            chkOverdueOnly.Location = new Point(215, 16);
+            chkOverdueOnly.Location = new Point(215, 12);
             chkOverdueOnly.Margin = new Padding(3, 4, 3, 4);
             chkOverdueOnly.Name = "chkOverdueOnly";
             chkOverdueOnly.Size = new Size(192, 25);
@@ -394,7 +432,7 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             // 
             chkUnreturnedOnly.AutoSize = true;
             chkUnreturnedOnly.Font = new Font("Segoe UI", 9.5F);
-            chkUnreturnedOnly.Location = new Point(5, 16);
+            chkUnreturnedOnly.Location = new Point(5, 12);
             chkUnreturnedOnly.Margin = new Padding(3, 4, 3, 4);
             chkUnreturnedOnly.Name = "chkUnreturnedOnly";
             chkUnreturnedOnly.Size = new Size(192, 25);
@@ -449,6 +487,7 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
         private CheckBox chkOverdueOnly = null!;
         private Label lblSummary = null!;
         private Button btnReturnBook = null!;
+        private Button btnExportCsv = null!;
         private DataGridView dgvBorrows = null!;
         private DataGridViewTextBoxColumn colBorrowId = null!;
         private DataGridViewTextBoxColumn colBookId = null!;
@@ -459,5 +498,7 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
         private DataGridViewTextBoxColumn colDueDate = null!;
         private DataGridViewTextBoxColumn colReturnDate = null!;
         private DataGridViewTextBoxColumn colStatus = null!;
+        private DataGridViewTextBoxColumn colOverdueDays = null!;
+        private DataGridViewTextBoxColumn colFineAmount = null!;
     }
 }

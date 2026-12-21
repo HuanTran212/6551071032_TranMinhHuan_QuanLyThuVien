@@ -1,4 +1,4 @@
-using System.Drawing;
+﻿using System.Drawing;
 using System.Windows.Forms;
 
 namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
@@ -50,6 +50,7 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             lblTitleOverdue = new Label();
             pnlAccentOverdue = new Panel();
             pnlToolbar = new Panel();
+            btnExportCsv = new Button();
             btnBorrowManage = new Button();
             btnDelete = new Button();
             btnEdit = new Button();
@@ -315,6 +316,7 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             // pnlToolbar
             // 
             pnlToolbar.BackColor = Color.FromArgb(241, 245, 249);
+            pnlToolbar.Controls.Add(btnExportCsv);
             pnlToolbar.Controls.Add(btnBorrowManage);
             pnlToolbar.Controls.Add(btnDelete);
             pnlToolbar.Controls.Add(btnEdit);
@@ -328,6 +330,24 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             pnlToolbar.Name = "pnlToolbar";
             pnlToolbar.Size = new Size(1257, 75);
             pnlToolbar.TabIndex = 2;
+            // 
+            // btnExportCsv
+            // 
+            btnExportCsv.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnExportCsv.BackColor = Color.FromArgb(71, 85, 105);
+            btnExportCsv.Cursor = Cursors.Hand;
+            btnExportCsv.FlatAppearance.BorderSize = 0;
+            btnExportCsv.FlatStyle = FlatStyle.Flat;
+            btnExportCsv.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnExportCsv.ForeColor = Color.White;
+            btnExportCsv.Location = new Point(648, 13);
+            btnExportCsv.Margin = new Padding(3, 4, 3, 4);
+            btnExportCsv.Name = "btnExportCsv";
+            btnExportCsv.Size = new Size(104, 48);
+            btnExportCsv.TabIndex = 7;
+            btnExportCsv.Text = "Xuất CSV";
+            btnExportCsv.UseVisualStyleBackColor = false;
+            btnExportCsv.Click += btnExportCsv_Click;
             // 
             // btnBorrowManage
             // 
@@ -407,10 +427,10 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             cboStatus.Font = new Font("Segoe UI", 9.5F);
             cboStatus.FormattingEnabled = true;
             cboStatus.Items.AddRange(new object[] { "Tất cả trạng thái", "Còn sách", "Hết sách" });
-            cboStatus.Location = new Point(454, 20);
+            cboStatus.Location = new Point(384, 20);
             cboStatus.Margin = new Padding(3, 4, 3, 4);
             cboStatus.Name = "cboStatus";
-            cboStatus.Size = new Size(142, 29);
+            cboStatus.Size = new Size(135, 29);
             cboStatus.TabIndex = 2;
             cboStatus.SelectedIndexChanged += FilterChanged;
             // 
@@ -419,10 +439,10 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             cboCategory.DropDownStyle = ComboBoxStyle.DropDownList;
             cboCategory.Font = new Font("Segoe UI", 9.5F);
             cboCategory.FormattingEnabled = true;
-            cboCategory.Location = new Point(267, 20);
+            cboCategory.Location = new Point(226, 20);
             cboCategory.Margin = new Padding(3, 4, 3, 4);
             cboCategory.Name = "cboCategory";
-            cboCategory.Size = new Size(177, 29);
+            cboCategory.Size = new Size(150, 29);
             cboCategory.TabIndex = 1;
             cboCategory.SelectedIndexChanged += FilterChanged;
             // 
@@ -433,7 +453,7 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             txtSearch.Margin = new Padding(3, 4, 3, 4);
             txtSearch.Name = "txtSearch";
             txtSearch.PlaceholderText = "Tìm theo mã, tên sách, tác giả...";
-            txtSearch.Size = new Size(239, 29);
+            txtSearch.Size = new Size(200, 29);
             txtSearch.TabIndex = 0;
             txtSearch.TextChanged += FilterChanged;
             // 
@@ -609,6 +629,7 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
         private Button btnEdit = null!;
         private Button btnDelete = null!;
         private Button btnBorrowManage = null!;
+        private Button btnExportCsv = null!;
         private Panel pnlGridContainer = null!;
         private DataGridView dgvBooks = null!;
         private DataGridViewTextBoxColumn colId = null!;

@@ -13,6 +13,8 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
         private readonly List<Book> _books;
         private readonly List<BorrowRecord> _borrows;
         private readonly JsonStorageService _storage;
+        private readonly CsvExportService _csvExporter = new();
+        private List<BorrowRecord> _displayedBorrows = new();
 
         public BorrowForm()
             : this(new List<Book>(), new List<BorrowRecord>(), new JsonStorageService())
@@ -63,15 +65,16 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             }
 
             // Ưu tiên hiển thị phiếu quá hạn và chưa trả lên trước
-            var filtered = query
+            _displayedBorrows = query
                 .OrderBy(r => r.IsReturned)
                 .ThenByDescending(r => r.IsOverdue)
                 .ThenByDescending(r => r.BorrowDate)
                 .ToList();
 
             dgvBorrows.Rows.Clear();
-            foreach (var record in filtered)
+            foreach (var record in _displayedBorrows)
             {
+                decimal fine = record.CalculatedFine;
                 int rowIndex = dgvBorrows.Rows.Add(
                     record.Id,
                     record.BookId,
@@ -81,7 +84,9 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
                     record.BorrowDate.ToString("dd/MM/yyyy"),
                     record.DueDate.ToString("dd/MM/yyyy"),
                     record.ReturnDate?.ToString("dd/MM/yyyy") ?? "-",
-                    record.Status
+                    record.Status,
+                    record.OverdueDays > 0 ? $"{record.OverdueDays} ngày" : "-",
+                    fine > 0 ? $"{fine:N0} đ" : "-"
                 );
 
                 var row = dgvBorrows.Rows[rowIndex];
@@ -92,11 +97,17 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
                     row.DefaultCellStyle.BackColor = Color.FromArgb(254, 226, 226);
                     row.DefaultCellStyle.ForeColor = Color.FromArgb(153, 27, 27);
                     row.Cells["colStatus"].Style.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+                    row.Cells["colFineAmount"].Style.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
                 }
                 else if (record.IsReturned)
                 {
                     row.Cells["colStatus"].Style.ForeColor = Color.FromArgb(21, 128, 61);
                     row.Cells["colStatus"].Style.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+                    if (fine > 0)
+                    {
+                        row.Cells["colFineAmount"].Style.ForeColor = Color.FromArgb(185, 28, 28);
+                        row.Cells["colFineAmount"].Style.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+                    }
                 }
                 else
                 {
@@ -107,7 +118,8 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
 
             int borrowingCount = _borrows.Count(r => !r.IsReturned);
             int overdueCount = _borrows.Count(r => r.IsOverdue);
-            lblSummary.Text = $"Hiển thị: {filtered.Count} phiếu  |  Đang mượn: {borrowingCount}  |  Quá hạn: {overdueCount}";
+            decimal displayedFine = _displayedBorrows.Sum(r => r.CalculatedFine);
+            lblSummary.Text = $"Hiển thị: {_displayedBorrows.Count} phiếu  |  Đang mượn: {borrowingCount}  |  Quá hạn: {overdueCount}  |  Tổng phạt (mức {BorrowRecord.FinePerDay:N0} đ/ngày): {displayedFine:N0} đ";
         }
 
         private string GenerateNextBorrowId()
@@ -213,11 +225,20 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
                 return;
             }
 
+            int overdueDays = Math.Max(0, (DateTime.Today - selectedRecord.DueDate.Date).Days);
+            decimal fineAmount = overdueDays * BorrowRecord.FinePerDay;
+
+            string confirmMessage = $"Xác nhận độc giả \"{selectedRecord.BorrowerName}\" đã trả sách \"{selectedRecord.BookTitle}\" (Phiếu {selectedRecord.Id})?";
+            if (overdueDays > 0)
+            {
+                confirmMessage += $"\n\n⚠️ Phiếu đã quá hạn {overdueDays} ngày.\nTiền phạt cần thu: {fineAmount:N0} VNĐ ({BorrowRecord.FinePerDay:N0} đ/ngày).";
+            }
+
             var confirm = MessageBox.Show(
-                $"Xác nhận độc giả \"{selectedRecord.BorrowerName}\" đã trả sách \"{selectedRecord.BookTitle}\" (Phiếu {selectedRecord.Id})?",
+                confirmMessage,
                 "Xác nhận trả sách",
                 MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+                overdueDays > 0 ? MessageBoxIcon.Warning : MessageBoxIcon.Question);
 
             if (confirm != DialogResult.Yes)
             {
@@ -226,6 +247,7 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
 
             selectedRecord.IsReturned = true;
             selectedRecord.ReturnDate = DateTime.Now;
+            selectedRecord.FineAmount = fineAmount;
 
             var book = _books.FirstOrDefault(b => b.Id.Equals(selectedRecord.BookId, StringComparison.OrdinalIgnoreCase));
             if (book != null)
@@ -239,11 +261,57 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             LoadAvailableBooks();
             LoadBorrowGrid();
 
+            string successMessage = $"Đã xác nhận trả sách cho phiếu {selectedRecord.Id}. Số lượng tồn đã được cập nhật.";
+            if (fineAmount > 0)
+            {
+                successMessage += $"\nĐã ghi nhận tiền phạt quá hạn: {fineAmount:N0} VNĐ ({overdueDays} ngày).";
+            }
+
             MessageBox.Show(
-                $"Đã xác nhận trả sách cho phiếu {selectedRecord.Id}. Số lượng tồn đã được cập nhật.",
+                successMessage,
                 "Trả sách thành công",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
+        }
+
+        private void btnExportCsv_Click(object? sender, EventArgs e)
+        {
+            if (_displayedBorrows.Count == 0)
+            {
+                MessageBox.Show("Không có phiếu mượn nào để xuất file CSV.", "Danh sách trống", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            using var saveDialog = new SaveFileDialog
+            {
+                Title = "Xuất danh sách phiếu mượn – trả ra file CSV",
+                Filter = "CSV files (*.csv)|*.csv|All files (*.*)|*.*",
+                FileName = $"DanhSachMuonTra_{DateTime.Now:yyyyMMdd_HHmm}.csv",
+                DefaultExt = "csv"
+            };
+
+            if (saveDialog.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            try
+            {
+                _csvExporter.ExportBorrows(saveDialog.FileName, _displayedBorrows);
+                MessageBox.Show(
+                    $"Đã xuất {_displayedBorrows.Count} phiếu mượn – trả ra file:\n{saveDialog.FileName}",
+                    "Xuất CSV thành công",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Không thể xuất file CSV.\nChi tiết: {ex.Message}",
+                    "Lỗi xuất file",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         private void FilterChanged(object? sender, EventArgs e)

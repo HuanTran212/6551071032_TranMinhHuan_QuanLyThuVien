@@ -13,7 +13,9 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
         private const string AllCategoriesText = "Tất cả thể loại";
 
         private readonly JsonStorageService _storage = new();
+        private readonly CsvExportService _csvExporter = new();
         private List<Book> _books = new();
+        private List<Book> _displayedBooks = new();
         private List<BorrowRecord> _borrows = new();
         private bool _isLoadingFilters;
 
@@ -91,8 +93,10 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
                 query = query.Where(b => b.AvailableQuantity <= 0);
             }
 
+            _displayedBooks = query.OrderBy(b => b.Id).ToList();
+
             dgvBooks.Rows.Clear();
-            foreach (var book in query.OrderBy(b => b.Id))
+            foreach (var book in _displayedBooks)
             {
                 int rowIndex = dgvBooks.Rows.Add(
                     book.Id,
@@ -128,11 +132,15 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             int totalAvailable = _books.Sum(b => b.AvailableQuantity);
             int borrowingCount = _borrows.Count(r => !r.IsReturned);
             int overdueCount = _borrows.Count(r => r.IsOverdue);
+            decimal totalUnpaidFine = _borrows.Where(r => r.IsOverdue).Sum(r => r.CalculatedFine);
 
             lblTotalBooks.Text = $"{totalTitles} đầu sách";
             lblTotalSub.Text = $"Tổng bản: {totalCopies}  |  Còn lại: {totalAvailable}";
             lblBorrowingCount.Text = $"{borrowingCount} cuốn";
             lblOverdueCount.Text = $"{overdueCount} phiếu";
+            lblOverdueSub.Text = totalUnpaidFine > 0
+                ? $"Tiền phạt dự kiến: {totalUnpaidFine:N0} đ"
+                : "Phiếu đã quá ngày hẹn trả";
         }
 
         private string GenerateNextBookId()
@@ -289,6 +297,46 @@ namespace _6551071032_TranMinhHuan_QuanLyThuVien.Forms
             // Nạp lại giao diện sau khi đóng form Mượn - Trả
             RefreshBookGrid();
             UpdateStatistics();
+        }
+
+        private void btnExportCsv_Click(object? sender, EventArgs e)
+        {
+            if (_displayedBooks.Count == 0)
+            {
+                MessageBox.Show("Không có cuốn sách nào để xuất file CSV.", "Danh sách trống", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            using var saveDialog = new SaveFileDialog
+            {
+                Title = "Xuất danh mục sách ra file CSV",
+                Filter = "CSV files (*.csv)|*.csv|All files (*.*)|*.*",
+                FileName = $"DanhSachSach_{DateTime.Now:yyyyMMdd_HHmm}.csv",
+                DefaultExt = "csv"
+            };
+
+            if (saveDialog.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            try
+            {
+                _csvExporter.ExportBooks(saveDialog.FileName, _displayedBooks);
+                MessageBox.Show(
+                    $"Đã xuất {_displayedBooks.Count} đầu sách ra file:\n{saveDialog.FileName}",
+                    "Xuất CSV thành công",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Không thể xuất file CSV.\nChi tiết: {ex.Message}",
+                    "Lỗi xuất file",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
     }
 }
